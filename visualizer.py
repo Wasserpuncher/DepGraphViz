@@ -13,9 +13,9 @@ class DependencyGraphVisualizer:
                 self.graph.add_edge(file, dep)
 
     def visualize(self, output_file='dependency_graph.html'):
-        net = Network(notebook=True, directed=True)
+        net = Network(directed=True, cdn_resources='in_line')
         net.from_nx(self.graph)
-        net.show(output_file)
+        net.write_html(output_file, open_browser=False)
 
 if __name__ == "__main__":
     project_path = 'path/to/your/project'
